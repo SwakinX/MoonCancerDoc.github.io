@@ -83,9 +83,14 @@ draft: false
 - `连接等待时间`如果自动启动模拟器时，模拟器启动时间过长导致没连上，可以增加等待时间
 - `开机自启`可以选择配置和日常任务，在电脑系统启动后自动执行日常任务
 ### 接口设置
-![apisetting](../../assets/images/mooncaner/apisetting.png)
-- 开启接口生成令牌并复制到插件设置里即可
-- 开启后可以通过接口使用MoonCancer的能力，具体查看[接口文档](https://github.com/SwakinX/MoonCancer/blob/main/docs/api-contract.md)、[AI接入文档](https://github.com/SwakinX/MoonCancer/blob/main/docs/api-usage-guide.md)，直接体验可以使用[deepseek harness插件](https://github.com/SwakinX/dsh-mooncancer)，其他智能体接入可以参考这个插件和文档让AI写一个对应插件。
+
+**MoonCancer v3.1.0 及以上版本使用 MCP 服务，不再提供旧 REST `/v1` 接口。**
+
+- 在 Seraph（设置）中开启「MCP 服务」，点击「复制地址」，将地址添加到支持 Streamable HTTP 的 MCP 客户端。默认地址为 `http://127.0.0.1:18765/mcp`，仅本机访问，无需令牌。
+- 如果需要从另一台电脑接入，开启「允许局域网访问」，使用运行 MoonCancer 的电脑实际 IP 和端口，并在请求中设置 `Authorization: Bearer <访问令牌>`。开启局域网模式后，本机客户端也需要令牌。HTTP 为明文传输，请仅在可信局域网中使用，不要将端口转发至公网。获得 MCP 访问权的客户端可以控制设备、修改启动参数，请仅连接可信客户端。
+- DeepSeek Harness（DSH）用户请使用 [mooncancer-skill](https://github.com/SwakinX/mooncancer-skill)，无需另外安装旧插件。原 `dsh-mooncancer` 插件仅适用于旧 REST 接口，升级到 v3.1.0 后请停用旧插件，并检查原有定时任务是否需要迁移。首次连接或断线重连时可先调用 `status` 核对状态；有任务正在运行时，调用 `task_wait` 并传入对应的 `cfg` 和 `run_id` 重新挂接，不要重复启动任务。
+- 其他智能体可以直接通过 MCP 接入，完整配置和后台任务执行方式请查看 [AI接入文档](https://github.com/SwakinX/MoonCancer/blob/main/docs/api-usage-guide.md) 和 [接口文档](https://github.com/SwakinX/MoonCancer/blob/main/docs/api-contract.md)。
+
 :::tip
 这里简单说一下怎么找到自己模拟器的虚拟机名称，打开模拟器，再打开任务管理，在进程里找到占用最高的模拟器相关进程(这里以mumu为例)，右键打开文件所在的位置，就可以直到程序，复制名称就行了，要包括.exe。
 或者直接问AI一般也能得到一个比较准确的答案，可以参考着找一下，就问 **XX模拟器的虚拟机进程名称是什么**
